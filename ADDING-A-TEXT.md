@@ -111,3 +111,10 @@ Each page should be readable by someone who does not read Kurdish and has never 
 of the author. That is the test for the commentary: not whether it is complete, but
 whether a reader coming in cold learns where the text sits and why it is worth their
 time.
+
+## How the Nebez parallel text was aligned
+
+See `tools/clean_nebez_pdf.py` for the character recovery and `tools/align_nebez.py`
+for the segmentation and alignment. The pairing is by group: one Kurdish paragraph
+may stand opposite several English ones, because 1958 Kurdish printing runs to long
+paragraphs and the English divides some of them for readability.

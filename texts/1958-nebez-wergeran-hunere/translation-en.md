@@ -4,7 +4,7 @@ Dec 12, 2026 · @Harem
 
 English translation of Wergêran Hunere by Jemal Nebez, written in Basra in January 1958 and first printed at the Jîn Press in Sulaimani later that year. Translated from the fourth edition (Kurdistan National Congress, Newroz 2008), prepared for electronic publication by Sirwan Kawsi.
 
-Translator's note: the source PDF carries a real text layer, so no OCR was used; its font drops the letters ێ and ڵ on extraction, and those were restored from context during reading. Square brackets mark words added for sense; Arabic terms the author gives in parentheses are kept.
+Translator's note: the source PDF carries a real text layer, so no OCR was used. Its font has a broken character map — ێ, ڵ and ڕ are stored in the Private Use Area and most other letters as Arabic presentation forms — so the letters were read from context while translating. They have since been recovered mechanically; see `source-ckb.txt` and `tools/clean_nebez_pdf.py`. Square brackets mark words added for sense; Arabic terms the author gives in parentheses are kept.
 
 Title page and printing history
 

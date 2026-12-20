@@ -218,3 +218,8 @@ footer{
 @media (max-width:820px){
   .solo{grid-template-columns:1.8rem 1fr; gap:0 .9rem}
 }
+
+/* ---------- headings supplied by the translator, inside the parallel grid ---------- */
+.para.rubric .en{font-size:1.1rem; font-weight:600; color:var(--accent)}
+.para .ku p,.para .en p{margin:0 0 .7rem}
+.para .ku p:last-child,.para .en p:last-child{margin-bottom:0}

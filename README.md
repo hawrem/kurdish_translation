@@ -15,11 +15,22 @@ browser and it works.
 
 | Year | Text | Author | Source |
 |---|---|---|---|
-| 1944 | شێوەی وەرگێڕان · *The Manner of Translation* | Tahir Arif | *Gelawêj* (Baghdad), Yr 5, No. 7, pp. 20–22 |
-| 1944 | نووسین و تەرجەمە · *Writing and Translation* | Namî Abbasi | *Gelawêj* (Baghdad), Yr 5, No. 7, pp. 57–61 |
+| 1939 | گەلاوێژم چۆن ئەوێ؟ · *How Do I Want My Gelawêj?* | «ع.» | *Gelawêj*, Yr 1, No. 3, pp. 1–8 |
+| 1939 | لە ژینەوە بۆ گەلاوێژ · *From Jîn to Gelawêj* | Piremerd | *Gelawêj*, Yr 1, No. 3, pp. 49–51 |
+| 1940 | گەلاوێژم چۆن و بۆچی ئەوێ؟ · *How and Why Do I Want My Gelawêj?* | «ر. ن.» | *Gelawêj*, Yr 1, No. 4, pp. 1–5 |
+| c.1943 | عومەر خەییام · *Omar Khayyam* (excerpt) | Dildar | *Gelawêj*, Yr 4, No. 1, pp. 34–38 |
+| 1944 | شێوەی وەرگێڕان · *The Manner of Translation* | Tahir Arif | *Gelawêj*, Yr 5, No. 7, pp. 20–22 |
+| 1944 | نووسین و تەرجەمە · *Writing and Translation* | Namî Abbasi | *Gelawêj*, Yr 5, No. 7, pp. 57–61 |
+| 1939–48 | ئاگاداری و تکای ئیدارە · *The Editors' Notices on Translation* | the editors | *Gelawêj*, Yrs 1–6 |
 
-Both 1944 texts are from the **same issue** of *Gelawêj* — Year 5, No. 7 — and
-share a technical vocabulary. They are reading each other.
+All seven are from *Gelawêj* (Baghdad, 1939–1949), and they are in conversation:
+
+- **Yr 1, No. 3** carries both «ع.»'s complaint and Piremerd's article; No. 4 carries the reply.
+- **Yr 5, No. 7** carries both Arif and Abbasi, who share the term *ḥarfī*.
+- Piremerd (1939), Arif (1944) and Abbasi (1944) independently name **literal translation**
+  as the thing damaging Kurdish prose.
+- The editors' notices show the journal demanding source attribution in Years 1, 4, 5 and 6 —
+  which is how we know Abbasi was describing a standing condition, not one lapse.
 
 ## Layout
 

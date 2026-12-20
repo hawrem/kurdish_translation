@@ -4,6 +4,10 @@ An edition in progress: Kurdish writing **about** translation — in journals, p
 and manuals, from the 1940s onward — given in the original, in English translation,
 and with a commentary that places it.
 
+Translations, transliterations, glosses and commentary by **Harem Abdalla Majeed**
+([ORCID 0009-0004-3205-1440](https://orcid.org/0009-0004-3205-1440)), Translation
+Studies, Kent State University.
+
 A static site. No build step, no dependencies, no framework. Open `index.html` in a
 browser and it works.
 
@@ -51,12 +55,34 @@ Kurdish source texts here are **normalised reading editions** in modern orthogra
 (ڵ ڕ ێ ۆ). The original printings mostly used none of it. Fine for reading and
 searching, not for quotation — quote from the scan.
 
+## Citation
+
+Each text's page carries citations in Chicago, MLA and APA — separately for the
+translation and for the commentary, because they are separable contributions. GitHub
+also reads `CITATION.cff`, so the repository's **Cite this repository** button works.
+
+The series as a whole:
+
+> Majeed, Harem Abdalla, editor and translator. *Kurdish Discourse on Translation*.
+> 2026, hawrem.github.io/kurdish_translation/.
+
+Passages are cited by the editorial paragraph numbers in the parallel text
+(e.g. "Arif 1944, ¶13"), not by page — the original page breaks are not marked.
+
 ## Rights
 
-A work published in Iraq before 1 January 1954 is in the public domain if its author
-died before 1 January 1979. Each text's page records what is known about its author's
-dates, and says so plainly when that is nothing. Check before publishing a text
-anywhere beyond this repository.
+<a name="rights"></a>
+
+**Source texts.** A work published in Iraq before 1 January 1954 is in the public domain
+if its author died before 1 January 1979. Each text's page records what is known about
+its author's dates, and says so plainly when that is nothing. Check before publishing a
+text anywhere beyond this repository.
+
+**Editorial material.** The English translations, transliterations, glosses, commentary
+and translation notes are © Harem Abdalla Majeed. **No reuse licence has been applied
+yet** — deliberately. Applying one is easy to do and impossible to undo for a version
+already released, and some journals treat a prior open licence as a complication at
+submission. Decide once the publication route for these texts is settled.
 
 ## Status
 

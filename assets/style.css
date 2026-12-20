@@ -170,6 +170,29 @@ table.err td:first-child{white-space:nowrap; color:var(--muted); font-variant-nu
 }
 .caution strong{display:block; margin-bottom:.35rem}
 
+/* ---------- credit line + citations ---------- */
+.credit{
+  margin:.55rem 0 0; font-size:.95rem; color:var(--ink);
+}
+.credit a{text-decoration:none; border-bottom:1px solid var(--accent-soft)}
+.credit a:hover{border-bottom-color:var(--accent)}
+.orcid{font-size:.8rem; color:var(--muted); letter-spacing:.02em}
+
+.cite{
+  background:var(--card); border:1px solid var(--rule); border-radius:5px;
+  padding:1.05rem 1.25rem; margin:0 0 1rem;
+}
+.cite-label{
+  font-size:.7rem; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--accent); margin:0 0 .6rem; font-weight:600;
+}
+.cite p{
+  margin:0; font-size:.93rem; line-height:1.6;
+  padding-left:1.6rem; text-indent:-1.6rem;   /* hanging indent */
+}
+.cite + .cite{margin-top:0}
+.cite-note{font-size:.88rem; color:var(--muted); margin:.9rem 0 1.6rem}
+
 footer{
   border-top:1px solid var(--rule); padding:2rem 1.5rem 3rem;
   text-align:center; font-size:.85rem; color:var(--muted);

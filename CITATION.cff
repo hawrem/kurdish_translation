@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: Kurdish Discourse on Translation
+message: >-
+  If you use the translations, glosses or commentary in this
+  repository, please cite them. Each text's page also carries
+  citations for that individual text.
+type: dataset
+authors:
+  - family-names: Majeed
+    given-names: Harem Abdalla
+    orcid: "https://orcid.org/0009-0004-3205-1440"
+    affiliation: >-
+      Department of Modern and Classical Language Studies,
+      Kent State University
+    email: hmajeed@kent.edu
+    roles:
+      - translator
+      - editor
+repository-code: "https://github.com/hawrem/kurdish_translation"
+url: "https://hawrem.github.io/kurdish_translation/"
+abstract: >-
+  An edition in progress of Kurdish writing about translation,
+  from the 1940s onward. Each text is presented in the Sorani
+  Kurdish original, in English translation, and with a
+  commentary placing it. Translations, transliterations,
+  glosses and commentary are the work of the editor; the
+  source texts are by their respective authors.
+keywords:
+  - translation studies
+  - translation history
+  - Kurdish
+  - Sorani
+  - Gelawêj
+  - Kurdistan
+  - Iraq
+license-url: "https://github.com/hawrem/kurdish_translation#rights"
+version: "0.1.0"
+date-released: "2026-12-19"

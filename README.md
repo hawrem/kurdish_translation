@@ -1,57 +1,67 @@
-# Şêwey Wergêrran (1944) — a reading edition
+# Kurdish Discourse on Translation
 
-Sorani Kurdish source text, English translation, and commentary for:
+An edition in progress: Kurdish writing **about** translation — in journals, prefaces
+and manuals, from the 1940s onward — given in the original, in English translation,
+and with a commentary that places it.
 
-> Tahir Arif (طاهیر عارف), Qaladze, **شێوەی وەرگێڕان** ["The manner of translation"],
-> *Gelawêj* (Baghdad), Year 5, No. 7 (July 1944), pp. 20–22.
+A static site. No build step, no dependencies, no framework. Open `index.html` in a
+browser and it works.
 
-A 1944 article in Iraq's first Kurdish literary monthly setting out a five-rung
-scale of translation methods, running from word-for-word rendering up to
-adaptation to the receiving audience.
+## Texts
 
-Open **`index.html`** in a browser — it is self-contained, no build step, no
-dependencies.
+| Year | Text | Author | Source |
+|---|---|---|---|
+| 1944 | شێوەی وەرگێڕان · *The Manner of Translation* | Tahir Arif | *Gelawêj* (Baghdad), Yr 5, No. 7, pp. 20–22 |
 
-## Contents
+## Layout
 
-| File | What it is |
-|---|---|
-| `index.html` | The edition: parallel text, the examples set out with transliteration and gloss, commentary, translation notes |
-| `texts/source-ckb.txt` | Kurdish source, plain text, one paragraph per line |
-| `texts/translation-en.md` | English translation, plain text |
+```
+index.html                 landing page: series intro, list of texts, editorial method
+assets/style.css           the only stylesheet — edit here, not in the pages
+texts/
+  1944-arif-shewey-wergerran/
+    index.html             the edition
+    meta.json              metadata for the landing-page list
+    source-ckb.txt         Kurdish source, plain text
+    translation-en.md      English translation, plain text
+  _template/               copy this to start a new text
+tools/build_index.py       optional: regenerates the landing-page list from meta.json
+```
 
-## The five methods
+Folder names begin with the year so they sort chronologically, and are skipped by the
+build script if they start with `_`.
 
-1. **Word by word, in sequence** — same lexical slots, same order. Arif notes this happens rarely.
-2. **Word-based (*ḥarfī*)** — same words, reordered.
-3. **Translation of the sense (*maʿnā*)** — read the clause whole, render what it yields.
-4. **Translation of the thought (*tarjamat al-fikr*)** — for fixed phrases and proverbs; find a target-language sentence carrying the thought, with no shared sense.
-5. **Alteration (*taṣarrufāt*)** — cut and substitute to fit the learning and level of the receiving readership.
+## Adding a text
 
-Arif's own hinge, at ¶8 and ¶17: the first two give the translator "no particular
-difficulty"; it is in the last three that "the translator's wisdom shows itself."
+See [`ADDING-A-TEXT.md`](ADDING-A-TEXT.md). Short version: copy `texts/_template/` to
+`texts/<year>-<author>-<slug>/`, fill it in, run `python tools/build_index.py`.
 
-## What the commentary argues
+## Editorial principles
 
-- The scale is **not** descended from Western translation theory. Its resemblance to Newmark's eight-method continuum (1988) is structural coincidence.
-- Its vocabulary is Arabic throughout — *qawāʿid*, *ḥarfī*, *maʿnā*, *tarjamat al-fikr*, *jumal iṣṭilāḥiyya*, *amthāl*, *taṣarrufāt*.
-- Its skeleton is al-Ṣafadī's "two ways," split into five: the literal pole into two, the free pole into three.
-- Its target-orientation is unremarkable in 1944 **in Arabic** — adaptation was the Nahda prestige norm, and the *ḥarfiyya*/*maʿnawiyya* pair was everywhere in the contemporaneous Qur'an-translatability debate.
-- What is Arif's own is the **motive**: the frame is language planning, not fidelity. He recommends free rendering because literalism carries foreign syntax into Kurdish. Target-oriented technique in the service of source-resisting purism.
-- **No specific source text has been identified.** The commentary says so plainly and lists the leads worth collating, in order of promise.
+Four, and they are the point of the series:
+
+1. **Parallel text, numbered.** Source and translation side by side, paragraph by paragraph, so a passage can be cited.
+2. **Examples set out separately.** Source as printed, target as printed, transliteration of both, word-order gloss, idiomatic rendering. Errors in the original are marked `[sic]` and discussed, not silently repaired — in pedagogical texts the examples usually carry more of the argument than the prose does.
+3. **Commentary: the text on its own terms first, lineage second.** Claims about where a scheme comes from are made only where there is evidence. Open questions stay open; no source is named on the strength of family resemblance.
+4. **Corrections recorded, not made silently.** A table of what an earlier reading had, what it now reads, and why. Real ambiguities in the source are flagged as ambiguities.
+
+## Source texts and quotation
+
+Kurdish source texts here are **normalised reading editions** in modern orthography
+(ڵ ڕ ێ ۆ). The original printings mostly used none of it. Fine for reading and
+searching, not for quotation — quote from the scan.
+
+## Rights
+
+A work published in Iraq before 1 January 1954 is in the public domain if its author
+died before 1 January 1979. Each text's page records what is known about its author's
+dates, and says so plainly when that is nothing. Check before publishing a text
+anywhere beyond this repository.
 
 ## Status
 
-Working edition. Translation and commentary are drafts.
-
-**On quoting the Kurdish:** the text here is a normalised reading edition in
-modern orthography (ڵ ڕ ێ ۆ); the 1944 printing used none of it. Fine for reading
-and searching, not for quotation. Quote from the scan.
-
-**Rights:** a work published in Iraq before 1 January 1954 is in the public domain
-if its author died before 1 January 1979. Tahir Arif's dates are not yet
-established and need to be before publishing this anywhere but here.
+Everything is a working draft until marked otherwise.
 
 ## Related
 
-Part of the [Gelawêj corpus](https://github.com/hawrem/Galawezh) project.
+Companion to the [Gelawêj corpus](https://github.com/hawrem/Galawezh).

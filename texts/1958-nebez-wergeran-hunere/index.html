@@ -34,12 +34,16 @@
 
   <div class="caution">
     <strong>Why there is no parallel Kurdish column</strong>
-    Unlike the articles in this series, this text is given in English alone. The source is the
-    2008 electronic fourth edition, whose font drops the letters ێ and ڵ on extraction; those
-    were restored from context while translating, but a raw extraction is not a reading edition
-    and would be misleading set beside the English. The damaged extraction is kept in the
-    folder as <code>source-ckb-raw.txt</code>, for searching only. Read and quote the Kurdish
-    from the PDF.
+    Unlike the articles in this series, this text is given in English alone — not because the
+    Kurdish is unavailable, but because it has not yet been aligned to it. The source is the 2008
+    electronic fourth edition, whose embedded font has a broken character map: ێ, ڵ and ڕ are
+    stored in the Private Use Area and most other letters as Arabic presentation forms, so a
+    plain extraction is unreadable. A recovered text is in the folder as
+    <code>source-ckb.txt</code>, together with the script that produced it
+    (<code>tools/clean_nebez_pdf.py</code>), which documents the mapping. The recovery is good
+    enough to read and search, but the extraction preserves page breaks rather than paragraph
+    breaks, so matching its 590 lines to the 114 paragraphs below is manual work still to be
+    done. Until it is, quote the Kurdish from the PDF.
   </div>
 
   <div class="solo">
@@ -705,6 +709,15 @@
   the start of his writing life — which places the author of the manual as a practising literary
   translator before he was a theorist of one.</p>
 
+  <p>One point is worth recording about the evidence for all of this. The back matter naming
+  these two sources is legible in the recovered Kurdish, not only in translation. It reads
+  <span class="ku-inline">فن الترجمة في ضوء الدراسات المقارنة – تألیف الدکتور صفاء الخلوصی –
+  مطبعة دارالمعرفة (بغداد) – ١٩٥٦م</span>, and beneath it, in Latin script in the original,
+  <em>On the Principles of Translation by; Alexander Fraser Tytler</em>. The Arabic title,
+  author, press, place and year are all given by Nebez himself, and they match the Khulusi
+  edition catalogued by the Iraqi National Library. The attribution does not rest on inference
+  from the taxonomy.</p>
+
   <h3>Open questions</h3>
   <ol class="leads">
     <li><strong>Collate Nebez against Khulusi 1956.</strong> The taxonomy is clearly adapted from
@@ -776,9 +789,11 @@
 
   <div class="caution">
     <strong>On quoting</strong>
-    Quote the Kurdish from the PDF, not from <code>source-ckb-raw.txt</code> in this folder, which
-    is a damaged extraction kept for searching only. This English is a working translation, not a
-    published one.
+    Quote the Kurdish from the PDF. <code>source-ckb.txt</code> in this folder is a recovered
+    extraction: readable and searchable, but with two known residues — the vowel ە and the
+    consonant ه are not distinguished in the PDF's encoding and were separated by lexicon lookup,
+    and about thirty bracket pairs are still mirrored. This English is a working translation,
+    not a published one.
   </div>
   </div>
 </section>

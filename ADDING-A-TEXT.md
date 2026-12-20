@@ -53,7 +53,8 @@ observation about an example in the commentary.
 **A book rather than an article.** Where there is no clean parallel source — a long work, or a
 source text that cannot be rendered faithfully — use `.solo` blocks instead of `.para` (one
 number, one column), say in a `.caution` box at the top of the section why there is no parallel
-column, and keep the raw source in the folder under a name that marks it as raw.
+column, say so in a `caution` box and keep the source text in the folder anyway, with a note
+saying what is and is not reliable about it.
 
 **Commentary.** The template's headings are a default, not a requirement — but keep
 "the text on its own terms" before "where it comes from", and keep an open-question

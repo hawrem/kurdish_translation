@@ -16,6 +16,10 @@ browser and it works.
 | Year | Text | Author | Source |
 |---|---|---|---|
 | 1944 | شێوەی وەرگێڕان · *The Manner of Translation* | Tahir Arif | *Gelawêj* (Baghdad), Yr 5, No. 7, pp. 20–22 |
+| 1944 | نووسین و تەرجەمە · *Writing and Translation* | Namî Abbasi | *Gelawêj* (Baghdad), Yr 5, No. 7, pp. 57–61 |
+
+Both 1944 texts are from the **same issue** of *Gelawêj* — Year 5, No. 7 — and
+share a technical vocabulary. They are reading each other.
 
 ## Layout
 

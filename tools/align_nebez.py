@@ -1,98 +1,120 @@
 #!/usr/bin/env python3
-"""Align the recovered Kurdish of Wergêran Hunere to the English translation.
+"""Segment the recovered Kurdish of Wergêran Hunere and align it to the English.
 
-Specific to this text, and kept for reproducibility rather than reuse.
+Specific to this text, and kept so the pairing can be checked and redone.
 
 Segmentation. pdftotext -layout right-aligns the RTL column, so the last line
-of a paragraph is padded on the left. A leading run of 15 spaces or more marks
-a paragraph end; page numbers are dropped. That yields 128 Kurdish paragraphs.
+of a paragraph is left-padded. A leading run of 5 spaces or more marks a
+paragraph end; page numbers are dropped. A short line ending in a colon is a
+label for what follows ("چاپی دووەم:", "سەرنج:"), so it is joined forward
+before alignment, or the length model attaches it to the paragraph above and
+every edition label lands one row early.
 
-Alignment. A Gale-Church style dynamic program over character lengths, with a
-bonus for shared anchors (years, and Latin words such as the URLs and "April"),
-allowing merges up to 4:1 and 1:3 and unpaired blocks on either side. It is
-reliable on the body prose and wrong on the title page, where the lines are too
-short for length to carry information; the title page is corrected by hand in
-`groups` below, and KU3 is split at "چاپی یەکەم" so the edition labels attach
-to the right editions.
+Alignment. A Gale-Church style dynamic program over character lengths with a
+bonus for shared anchors (years, Latin words), allowing merges and unpaired
+blocks on either side. Where the English divides one long Kurdish paragraph,
+the Kurdish is divided with it at the nearest sentence boundary, so the rows
+stay one-to-one; the division follows the translator's, it is not independent.
+Four lines that the length model puts on the wrong side of a break are moved
+by name in FWD and BACK, and three English headings that have no Kurdish at
+all are listed in ADDED.
 
-The result is a group alignment, not a paragraph alignment. 1958 Kurdish
-printing runs to long paragraphs and the English divides some of them, so one
-Kurdish paragraph can stand opposite five English ones; the pairing is honest
-about that rather than splitting the Kurdish to match.
+Result: 114 rows, 86 of them one-to-one. The rest are title-page lines and
+two-line headings that answer to a single English sentence, plus the three
+translator's headings.
 """
-import json, pathlib, re, html
-KU=[x for x in pathlib.Path("/home/claude/ku_paras.txt").read_text(encoding="utf-8").split("\n") if x.strip()]
-EN=[x for x in pathlib.Path("/home/claude/en_paras.txt").read_text(encoding="utf-8").split("\n") if x.strip()]
-# --- hand correction: the title page, where length-based alignment cannot work ---
-i=KU[2].find("چاپی یەکەم")
-KU=KU[:2]+[KU[2][:i].strip(), KU[2][i:].strip()]+KU[3:]          # split KU3
-groups=[([],[0]),([],[1]),([],[2]),          # his header, translator's note, his heading
-        ([0],[3,4]),([1],[5]),([2],[6]),([3,4,5],[7]),
-        ([6,7,8],[8]),([9,10,11],[9]),([12,13,14,15],[10]),([16],[])]
-used_ku, used_en = 17, 11
-path=json.load(open("/home/claude/align.json"))
-for pi,di,pj,dj in path:
-    if pj+dj<=used_en: continue
-    k=[x+1 for x in range(pi,pi+di) if x+1>=used_ku]            # +1: KU3 was split
-    e=[x for x in range(pj,pj+dj) if x>=used_en]
-    if not k and not e: continue
-    if not k:                                                   # English with no Kurdish
-        if len(" ".join(EN[x] for x in e))<60: groups.append(([],e))   # his heading
-        else: groups[-1]=(groups[-1][0], groups[-1][1]+e)              # continuation
+import json, re
+exec(open("/home/claude/seg.py").read().split("print(f\"{'th'")[0])
+KU=seg(5)
+merged=[]; i=0
+while i<len(KU):
+    k=KU[i]
+    if len(k)<46 and k.rstrip().endswith((":","\u061B")) and i+1<len(KU):
+        merged.append(k.rstrip()+" "+KU[i+1]); i+=2
+    else: merged.append(k); i+=1
+KU=merged
+p=align(KU)
+SENT=re.compile(r"(?<=[.؟!:])\s+")
+def split_ku(k,t):
+    s=[x for x in SENT.split(k) if x.strip()]; n=len(t)
+    if len(s)<n: return None
+    tot=sum(t); want=[sum(t[:i+1])/tot for i in range(n-1)]
+    cum=[];run=0
+    for x in s: run+=len(x)+1; cum.append(run/(len(k)+1))
+    cuts=[min(range(len(s)-1),key=lambda i:abs(cum[i]-w))+1 for w in want]
+    if len(set(cuts))<n-1 or any(cuts[i]>=cuts[i+1] for i in range(len(cuts)-1)): return None
+    out=[];prev=0
+    for c in cuts+[len(s)]: out.append(" ".join(s[prev:c])); prev=c
+    return out if all(x.strip() for x in out) else None
+ADDED={"To the reader","The author's note on sources","Title page and printing history"}
+HEAD=lambda s: s.strip() in ADDED   # headings the translator supplied, with no Kurdish
+rows=[]
+for pi,di,pj,dj in p:
+    k=KU[pi:pi+di]; e=[EN[x] for x in range(pj,pj+dj)]
+    if not k: rows.append(([],e)); continue
+    if not e:
+        if rows: rows[-1]=(rows[-1][0]+k, rows[-1][1])
         continue
-    groups.append((k,e))
-# fold any group that ended up with no English into the one before it
-out=[]
-for k,e in groups:
-    if not e and out: out[-1]=(out[-1][0]+k, out[-1][1])
-    else: out.append((k,e))
-groups=out
-print(f"groups={len(groups)}  KU covered={sum(len(k) for k,_ in groups)}/{len(KU)}  "
-      f"EN covered={sum(len(e) for _,e in groups)}/{len(EN)}")
-seenk=[x for k,_ in groups for x in k]; seene=[x for _,e in groups for x in e]
-assert seenk==sorted(seenk) and seene==sorted(seene), "alignment not monotonic"
-assert len(set(seenk))==len(seenk) and len(set(seene))==len(seene), "duplicate use"
-miss_k=[i for i in range(len(KU)) if i not in set(seenk)]
-miss_e=[i for i in range(len(EN)) if i not in set(seene)]
-print("unpaired KU:",[i+1 for i in miss_k]," unpaired EN:",[i+1 for i in miss_e])
-json.dump([[k,e] for k,e in groups], open("/home/claude/groups.json","w"))
-print()
-for n,(k,e) in enumerate(groups[:12],1):
-    print(f"{n:3d}  KU{[x+1 for x in k]} -> EN{[x+1 for x in e]}")
-    print(f"      {' '.join(KU[x] for x in k)[:62]}")
-    print(f"      {' '.join(EN[x] for x in e)[:62]}")
+    if dj>1:                                   # peel the translator's own headings off
+        body=[x for x in e if not HEAD(x)]; heads=[(i,x) for i,x in enumerate(e) if HEAD(x)]
+        if heads and body:
+            if len(body)>1:
+                parts=split_ku(" ".join(k),[len(x) for x in body])
+                new=[([a],[b]) for a,b in zip(parts,body)] if parts else [(k,body)]
+            else: new=[(k,body)]
+            for i,h in heads:
+                (rows.append(([],[h])) if i>=len(e)-1 else new.insert(0,([],[h])))
+            rows.extend(new); continue
+        parts=split_ku(" ".join(k),[len(x) for x in e])
+        if parts: rows.extend(([a],[b]) for a,b in zip(parts,e)); continue
+    rows.append((k,e))
+# one-time repositioning of lines the length model puts on the wrong side
+FWD=["بەندی یەکەم","کورد و وەرگێڕان","بەسرە"]; BACK={"چاپی دووەم"}
+FWD_PREFIX=("وەک لە سەرەتای نامیلکەکەدا",)
+moves=[]
+for n,(k,e) in enumerate(rows):
+    for t in [x for x in k if x.strip() in FWD or x.strip().startswith(FWD_PREFIX)]:
+        k.remove(t); moves.append((n+1,t,0))
+    for t in [x for x in k if x.strip() in BACK]:
+        k.remove(t); moves.append((n-1,t,1))
+for target,t,tail in moves:                      # apply once; keep original order
+    if 0<=target<len(rows):
+        rows[target][0].append(t) if tail else rows[target][0].insert(0,t)
+for k,e in rows:                                 # restore document order within a row
+    if len(k)>1 and any(x.strip() in FWD for x in k):
+        k.sort(key=lambda x: FWD.index(x.strip()) if x.strip() in FWD else len(FWD))
+rows=[(k,e) for k,e in rows if k or e]
+one=sum(1 for k,e in rows if len(k)==1 and len(e)==1)
+print(f"rows={len(rows)}  1:1={one}  >1EN={sum(1 for k,e in rows if len(e)>1)}  "
+      f">1KU={sum(1 for k,e in rows if len(k)>1)}  KUonly={sum(1 for k,e in rows if not e)}")
+json.dump([[k,e] for k,e in rows],open("/home/claude/rows.json","w"))
+for n,(k,e) in enumerate(rows,1):
+    if len(k)>1 or len(e)>1 or not k or not e:
+        print(f"{n:3d} [{len(k)}:{len(e)}] {(' // '.join(k)[:48] if k else '—'):50s} | {(' // '.join(e)[:52] if e else '—')}")
 
 # --- page generation ---
 import json, pathlib, re, html
 ROOT=pathlib.Path("/home/claude/kurdish-discourse-on-translation")
 P=ROOT/"texts/1958-nebez-wergeran-hunere/index.html"
-KU=[x for x in pathlib.Path("/home/claude/ku_paras.txt").read_text(encoding="utf-8").split("\n") if x.strip()]
-i=KU[2].find("چاپی یەکەم"); KU=KU[:2]+[KU[2][:i].strip(),KU[2][i:].strip()]+KU[3:]
+rows=json.load(open("/home/claude/rows.json"))
 s=P.read_text(encoding="utf-8")
-EN=[html.unescape(x).strip() for x in re.findall(r'<div class="en">(.*?)</div>', s, re.S)]
-groups=json.load(open("/home/claude/groups.json"))
-
-def cell(items, src, cls):
+def cell(items,cls):
     if not items: return f'<div class="{cls}"></div>'
-    if len(items)==1: return f'<div class="{cls}">{src[items[0]]}</div>'
-    inner="".join(f"<p>{src[x]}</p>" for x in items)
-    return f'<div class="{cls}">{inner}</div>'
-
-rows=['  <div class="colhead">',
-      '    <span>¶</span><span>Sorani Kurdish (source)</span><span>English</span>',
-      '  </div>','']
-n=0
-for k,e in groups:
-    n+=1
-    rub=" rubric" if not k and len(" ".join(EN[x] for x in e))<60 else ""
-    rows.append(f'  <div class="para{rub}">')
-    rows.append(f'    <div class="num">{n}</div>')
-    rows.append("    "+cell(k,KU,"ku"))
-    rows.append("    "+cell(e,EN,"en"))
-    rows.append("  </div>")
-    rows.append("")
-block="\n".join(rows).rstrip()+"\n"
-
+    if len(items)==1: return f'<div class="{cls}">{items[0]}</div>'
+    return f'<div class="{cls}">'+"".join(f"<p>{x}</p>" for x in items)+"</div>"
+ADDED={"To the reader","The author's note on sources","Title page and printing history"}
+out=['  <div class="colhead">',
+     '    <span>¶</span><span>Sorani Kurdish (source)</span><span>English</span>',
+     '  </div>','']
+for n,(k,e) in enumerate(rows,1):
+    rub=" rubric" if (not k and e and e[0].strip() in ADDED) else ""
+    out+=[f'  <div class="para{rub}">', f'    <div class="num">{n}</div>',
+          "    "+cell(k,"ku"), "    "+cell(e,"en"), "  </div>", ""]
+block="\n".join(out).rstrip()+"\n"
+END="</section>\n\n<section id=\"commentary\">"
+a=s.index('  <div class="colhead">'); b=s.index(END,a)
+assert a<b, "splice bounds"
+s=s[:a]+block+s[b:]
 caution='''  <div class="caution">
     <strong>On the parallel text</strong>
     The Kurdish is recovered from the 2008 electronic fourth edition, whose embedded font has a
@@ -100,26 +122,13 @@ caution='''  <div class="caution">
     <code>source-ckb.txt</code> holds its output. Two residues remain: the PDF does not
     distinguish the vowel ە from the consonant ه, which were separated by lexicon lookup, and
     about thirty bracket pairs are still mirrored. Quote the Kurdish from the PDF, not from here.
-    The pairing is by group, not by paragraph: 1958 Kurdish printing runs to long paragraphs, and
-    the English below divides some of them for readability, so a single Kurdish paragraph may
-    stand opposite several English ones. Rows with no Kurdish are headings supplied by the
-    translator.
+    Paragraph division follows the 1958 printing, recovered from the line breaks of the
+    right-aligned column. Where the English divides one long Kurdish paragraph, the Kurdish is
+    divided with it at the same sentence boundary; where several short lines of the title page or
+    a two-line heading answer to one English sentence, they share a row. Three rows carry no
+    Kurdish: they are headings supplied by the translator.
   </div>'''
-
-a=s.index('  <div class="caution">'); b=s.index('</div>', s.index('Read and quote', a) if 'Read and quote' in s[a:a+1200] else a)+len('</div>')
-a2=s.index('  <div class="solo'); b2=s.rindex('</div>', 0, s.index('</section>', a2))+len('</div>')
-s=s[:a2]+block+s[b2+1:]
-a=s.index('  <div class="caution">'); b=s.index('</div>\n', a)+len('</div>\n')
+a=s.index('  <div class="caution">'); b=s.index('</div>\n',a)+len('</div>\n')
 s=s[:a]+caution+"\n"+s[b:]
 P.write_text(s,encoding="utf-8")
-
-css=ROOT/"assets/style.css"; c=css.read_text(encoding="utf-8")
-if ".para.rubric" not in c:
-    c+='''
-/* ---------- headings supplied by the translator, inside the parallel grid ---------- */
-.para.rubric .en{font-size:1.1rem; font-weight:600; color:var(--accent)}
-.para .ku p,.para .en p{margin:0 0 .7rem}
-.para .ku p:last-child,.para .en p:last-child{margin-bottom:0}
-'''
-    css.write_text(c,encoding="utf-8")
-print("para blocks:", s.count('<div class="para'), "| solo left:", s.count('class="solo'))
+print("para rows:",s.count('<div class="para'))

@@ -22,8 +22,9 @@ browser and it works.
 | 1944 | شێوەی وەرگێڕان · *The Manner of Translation* | Tahir Arif | *Gelawêj*, Yr 5, No. 7, pp. 20–22 |
 | 1944 | نووسین و تەرجەمە · *Writing and Translation* | Namî Abbasi | *Gelawêj*, Yr 5, No. 7, pp. 57–61 |
 | 1939–48 | ئاگاداری و تکای ئیدارە · *The Editors' Notices on Translation* | the editors | *Gelawêj*, Yrs 1–6 |
+| 1958 | وەرگێڕان هونەرە · *Translation Is an Art* — **a book** | Jemal Nebez | Jîn Press, Sulaimani |
 
-All seven are from *Gelawêj* (Baghdad, 1939–1949), and they are in conversation:
+The first seven are from *Gelawêj* (Baghdad, 1939–1949), and they are in conversation:
 
 - **Yr 1, No. 3** carries both «ع.»'s complaint and Piremerd's article; No. 4 carries the reply.
 - **Yr 5, No. 7** carries both Arif and Abbasi, who share the term *ḥarfī*.
@@ -31,6 +32,12 @@ All seven are from *Gelawêj* (Baghdad, 1939–1949), and they are in conversati
   as the thing damaging Kurdish prose.
 - The editors' notices show the journal demanding source attribution in Years 1, 4, 5 and 6 —
   which is how we know Abbasi was describing a standing condition, not one lapse.
+
+Nebez's 1958 booklet, written ten years after the journal closed, rules on the questions the
+others left open — and, uniquely, **names its sources**: Safa Khulusi's Arabic manual *Fann
+al-tarjama fī ḍawʾ al-dirāsāt al-muqārana* (Baghdad, 1956, published with Iraqi Ministry of
+Education support) and Tytler's *Essay on the Principles of Translation* (1791). That is the
+documented bridge from the Arabic manual tradition into Kurdish translation thought.
 
 ## Layout
 
@@ -60,7 +67,7 @@ See [`ADDING-A-TEXT.md`](ADDING-A-TEXT.md). Short version: copy `texts/_template
 Four, and they are the point of the series:
 
 1. **Parallel text, numbered.** Source and translation side by side, paragraph by paragraph, so a passage can be cited.
-2. **Examples set out separately.** Source as printed, target as printed, transliteration of both, word-order gloss, idiomatic rendering. Errors in the original are marked `[sic]` and discussed, not silently repaired — in pedagogical texts the examples usually carry more of the argument than the prose does.
+2. **Examples stay in the text.** The author's examples are given where the author put them, in the parallel text, with transliterations and glosses beside them — not lifted into a separate display section, which only duplicates the text. Errors in the original are marked `[sic]` and discussed in the commentary, not silently repaired.
 3. **Commentary: the text on its own terms first, lineage second.** Claims about where a scheme comes from are made only where there is evidence. Open questions stay open; no source is named on the strength of family resemblance.
 4. **Corrections recorded, not made silently.** A table of what an earlier reading had, what it now reads, and why. Real ambiguities in the source are flagged as ambiguities.
 

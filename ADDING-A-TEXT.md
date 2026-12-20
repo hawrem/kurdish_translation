@@ -45,16 +45,15 @@ Add `rubric` to the outer div for a numbered heading in the original:
 <span dir="rtl" class="ku-inline">وەرگێڕان</span>
 ```
 
-**Examples.** One `.ex` card per example. Keep the row order — source, transliteration,
-Kurdish, transliteration, gloss, idiomatic — so the cards are scannable down the page.
-The gloss rows use `&rarr;` between slots, one line per language:
+**Examples in the source** stay in the parallel text where the author put them. Do not build
+a separate section for them — giving each example its own card duplicates the text and reads as
+apparatus. Put transliterations and glosses in the English column beside the example, and any
+observation about an example in the commentary.
 
-```html
-<div class="row"><dt>Gloss</dt><dd class="gloss">AR stayed-I &rarr; in &rarr; the-house<br>KU at &rarr; home &rarr; stayed-I</dd></div>
-```
-
-Mark an error in the original `<span class="sic">[sic]</span>` and say what is wrong
-with it in the `.ex-note` underneath. Do not repair it in the quoted line.
+**A book rather than an article.** Where there is no clean parallel source — a long work, or a
+source text that cannot be rendered faithfully — use `.solo` blocks instead of `.para` (one
+number, one column), say in a `.caution` box at the top of the section why there is no parallel
+column, and keep the raw source in the folder under a name that marks it as raw.
 
 **Commentary.** The template's headings are a default, not a requirement — but keep
 "the text on its own terms" before "where it comes from", and keep an open-question
